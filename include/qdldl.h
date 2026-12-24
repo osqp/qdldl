@@ -107,7 +107,7 @@ QDLDL_API QDLDL_int QDLDL_etree(const QDLDL_int n, const QDLDL_int* Ap, const QD
  * allocated, with a number of nonzeros equal to the count given
  * as a return value by QDLDL_etree
  *
- * @param  n      number of columns in L and A (both square)
+ * @param  n      number of columns in L and A (both square).  Must be at least 1
  * @param  Ap     column pointers (size n+1) for columns of A (not modified)
  * @param  Ai     row indices of A.  Has Ap[n] elements (not modified)
  * @param  Ax     data of A.  Has Ap[n] elements (not modified)
