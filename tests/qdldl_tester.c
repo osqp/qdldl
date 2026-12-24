@@ -45,6 +45,10 @@ int ldl_factor_solve(QDLDL_int An, QDLDL_int* Ap, QDLDL_int* Ai, QDLDL_float* Ax
 #include "test_two_by_two.h"
 #include "test_zero_on_diag.h"
 #include "test_osqp_kkt.h"
+#include "test_empty_column.h"
+#include "test_zero_first_pivot.h"
+#include "test_merging_paths.h"
+#include "test_triangular_solves.h"
 
 
 int tests_run = 0;
@@ -60,6 +64,10 @@ static char* all_tests() {
     mu_run_test(test_two_by_two);
     mu_run_test(test_zero_on_diag);
     mu_run_test(test_osqp_kkt);
+    mu_run_test(test_empty_column);
+    mu_run_test(test_zero_first_pivot);
+    mu_run_test(test_merging_paths);
+    mu_run_test(test_triangular_solves);
 
     return 0;
 }

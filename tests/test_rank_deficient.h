@@ -34,7 +34,7 @@ static char* test_rank_deficient() {
     // x replaces b during solve
     int status = ldl_factor_solve(An, Ap, Ai, Ax, b);
 
-    mu_assert("Rank deficiency not detected", status < 0);
+    mu_assert("Rank deficiency not detected", status == -1);
 
     return 0;
 }

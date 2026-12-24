@@ -8,6 +8,10 @@ set(test_headers
 	${CMAKE_CURRENT_SOURCE_DIR}/test_two_by_two.h
 	${CMAKE_CURRENT_SOURCE_DIR}/test_zero_on_diag.h
 	${CMAKE_CURRENT_SOURCE_DIR}/test_osqp_kkt.h
+	${CMAKE_CURRENT_SOURCE_DIR}/test_empty_column.h
+	${CMAKE_CURRENT_SOURCE_DIR}/test_zero_first_pivot.h
+	${CMAKE_CURRENT_SOURCE_DIR}/test_merging_paths.h
+	${CMAKE_CURRENT_SOURCE_DIR}/test_triangular_solves.h
 	PARENT_SCOPE)
 
 # Include this directory for test headers

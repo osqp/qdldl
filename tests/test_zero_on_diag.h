@@ -32,8 +32,9 @@ static char* test_zero_on_diag() {
     QDLDL_float b[] = { 6, 9, 12 };
     QDLDL_float xsol[] = { 17, -46, -8 };
 
-    // x replaces b during solve (should fill due to zero in middle)
-    // NB : this system is solvable, but not by LDL
+    // x replaces b during solve
+    // NB : the zero on the diagonal fills in during factorisation,
+    // so this system can still be solved by LDL
     int status = ldl_factor_solve(An, Ap, Ai, Ax, b);
 
     mu_assert("Factorisation failed", status >= 0);
