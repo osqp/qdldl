@@ -30,8 +30,9 @@ option( QDLDL_DEV_COVERAGE "Include coverage information in the library" OFF )
 option( QDLDL_DEV_ANALYSIS "Run the compiler static analysis checks" OFF )
 option( QDLDL_DEV_ASAN "Build with ASAN" OFF )
 
-mark_as_advanced( OSQP_DEV_COVERAGE )
-mark_as_advanced( OSQP_DEV_ANALYSIS )
+mark_as_advanced( QDLDL_DEV_COVERAGE )
+mark_as_advanced( QDLDL_DEV_ANALYSIS )
+mark_as_advanced( QDLDL_DEV_ASAN )
 
 # Set the output folder where your program will be created
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_BINARY_DIR}/out)
@@ -89,7 +90,7 @@ if (NOT MSVC)
         endif()
     endif()
 
-    if(OSQP_ASAN)
+    if(QDLDL_DEV_ASAN)
         set( CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -fsanitize=address -fno-optimize-sibling-calls -fsanitize-address-use-after-scope -fno-omit-frame-pointer" )
         set( CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -D_GLIBCXX_SANITIZE_VECTOR -fsanitize=address -fno-optimize-sibling-calls -fsanitize-address-use-after-scope -fno-omit-frame-pointer" )
 
