@@ -41,6 +41,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.variant }}
 
+    permissions:
+      contents: read
+      # Needed to upload the SARIF file to code scanning
+      security-events: write
+
     env:
       QDLDL_BUILD_DIR_PREFIX: ${{ github.workspace }}/build
       CTEST_OUTPUT_ON_FAILURE: 1
@@ -92,11 +97,12 @@ jobs:
 
       - name: Merge diagnostics
         if: ${{ matrix.analysis == 'ON' }}
-        uses: microsoft/sarif-actions@v0.1
-        with:
-          # Command to be sent to SARIF Multitool. Runs by default in github.workspace, and including any absolute
-          # paths seems to not work, so everything must be relative.
-          command: merge ./build/*.c.c.sarif --recurse true --output-directory=./build/ --output-file=gcc.sarif
+        shell: bash
+        # Pin the version, since each SARIF Multitool release only supports specific .NET versions.
+        # Version 5.10.0 needs .NET 10, which is preinstalled on the runner.
+        run: |
+          dotnet tool install Sarif.Multitool --version 5.10.0 --tool-path "$RUNNER_TEMP/sarif"
+          "$RUNNER_TEMP/sarif/sarif" merge ./build/*.c.c.sarif --recurse true --output-directory=./build/ --output-file=gcc.sarif
 
       - name: Upload diagnostics
         if: ${{ matrix.analysis == 'ON' }}
