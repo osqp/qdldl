@@ -34,7 +34,7 @@ static char* test_tril_structure() {
     // x replaces b during solve
     int status = ldl_factor_solve(An, Ap, Ai, Ax, b);
 
-    mu_assert("Tril input not detected", status < 0);
+    mu_assert("Tril input not detected", status == -1);
 
     return 0;
 }
